@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>R4 – List of Students</title>
+    <style>
+      body { font-family: Arial; padding: 30px; }
+      table { border-collapse: collapse; width: 100%; }
+      th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+      th { background: #f2f2f2; }
+      .present { color: green; font-weight: bold; }
+      .absent { color: red; font-weight: bold; }
+    </style>
+  </head>
+  <body>
+    <h2>Class Roster</h2>
+    <table id="roster">
+      <thead>
+        <tr><th>Name</th><th>Email</th><th>Status</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <script>
+      fetch('students.json')
+        .then(res => res.json())
+        .then(data => {
+          const tbody = document.querySelector('#roster tbody');
+          data.forEach(s => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td>${s.name}</td>
+              <td>${s.email}</td>
+              <td class="${s.present ? 'present' : 'absent'}">
+                ${s.present ? 'Present' : 'Absent'}
+              </td>`;
+            tbody.appendChild(tr);
+          });
+        });
+    </script>
+  </body>
+</html>
